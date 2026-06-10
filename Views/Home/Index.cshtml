@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5">
+    <div class="p-5 mb-4 bg-dark text-white rounded-5 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1200') center/cover;">
+        <div class="container-fluid py-4 position-relative" style="z-index: 2;">
+            <h1 class="display-4 fw-bold text-warning">Allegro Academia de Música</h1>
+            <p class="col-md-8 fs-5 text-light">Donde la pasión por el ritmo, la armonía y el talento se convierten en profesión. Administra los ciclos escolares, instrumentos y registros de manera eficiente.</p>
+            
+            <a asp-controller="Matriculas" asp-action="Index" class="btn btn-warning btn-lg fw-bold px-5 py-3 shadow border-0 mt-3 rounded-pill text-dark">
+                <i class="bi bi-door-open-fill me-2"></i> Ingresar al Panel de Matrículas
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2 mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 d-flex align-items-start">
+                    <div class="bg-warning text-dark p-3 rounded-3 me-3">
+                        <i class="bi bi-music-note-list fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title fw-bold text-dark">Programas Disponibles</h5>
+                        <p class="card-text text-muted">Monitorea las clases de Guitarra, Piano, Violín, Técnica Vocal y Percusión asignadas a cada estudiante matriculado en este periodo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+    <div class="card h-100 border-0 shadow-sm rounded-4 bg-gradient text-white" style="background: linear-gradient(135deg, #2a2a40 0%, #161623 100%); border-left: 5px solid #198754 !important;">
+        <div class="card-body p-4 d-flex align-items-start">
+            <div class="bg-success text-white p-3 rounded-3 me-3 shadow">
+                <i class="bi bi-people-fill fs-3"></i>
+            </div>
+            <div>
+                <h5 class="card-title fw-bold text-warning">Estudiantes Activos</h5>
+                <h2 class="display-5 fw-bold text-success my-2">
+                    @ViewData["EstudiantesActivos"]
+                </h2>
+                <p class="card-text text-light opacity-75">Alumnos con matrícula vigente y asistencia activa en los talleres prácticos de Allegro.</p>
+            </div>
+        </div>
+    </div>
+</div>

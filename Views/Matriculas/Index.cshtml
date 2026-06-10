@@ -1,0 +1,90 @@
+@model IEnumerable<AcademiaMusicaMVC.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Control de Matrículas";
+}
+
+<div style="background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(15, 15, 26, 0.9)), url('https://images.unsplash.com/photo-1552422535-c45813c61732?q=80&w=1400') center/cover; min-height: 90vh; padding-top: 40px; padding-bottom: 80px;">
+    <div class="container">
+        
+        <div class="p-4 rounded-4 shadow mb-4 d-flex justify-content-between align-items-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+            <div>
+                <h1 class="h3 fw-bold text-white mb-1"><i class="bi bi-sliders me-2 text-warning"></i> Registro Oficial de Matrículas</h1>
+                <p class="text-light opacity-75 mb-0 fs-6">Administración de alumnos, instrumentos asignados y estados de cuenta en tiempo real de Allegro.</p>
+            </div>
+            <a asp-action="Create" class="btn btn-warning fw-bold px-4 py-2 rounded-pill shadow-sm text-dark">
+                <i class="bi bi-plus-circle-fill me-2"></i> Registrar Alumno
+            </a>
+        </div>
+
+        <div class="card border-0 shadow rounded-4 overflow-hidden shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px);">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark" style="background: #12121f;">
+                        <tr>
+                            <th class="ps-4 py-3 text-warning">Estudiante</th>
+                            <th class="py-3 text-warning">Instrumento / Cátedra</th>
+                            <th class="py-3 text-warning">Fecha de Alta</th>
+                            <th class="py-3 text-center text-warning">Estado del Alumno</th>
+                            <th class="pe-4 py-3 text-center text-warning" style="width: 200px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="bi bi-music-note-slash display-4 d-block mb-3 text-warning"></i>
+                                    No hay alumnos matriculados todavía en Allegro. ¡Registra el primero!
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model) {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-dark">
+                                        <i class="bi bi-person-bounding-box me-2 text-primary"></i> @item.Estudiante
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-dark text-warning px-3 py-2 rounded-pill fw-semibold">
+                                            <i class="bi bi-music-player me-1"></i> @item.Instrumento
+                                        </span>
+                                    </td>
+                                    <td class="text-muted fw-semibold">
+                                        <i class="bi bi-calendar3 me-1"></i> @item.FechaMatricula.ToShortDateString()
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Activo) {
+                                            <span class="badge bg-success text-white px-3 py-2 rounded-pill shadow-sm fw-bold">
+                                                <i class="bi bi-check-circle-fill me-1"></i> Activo
+                                            </span>
+                                        } else {
+                                            <span class="badge bg-danger text-white px-3 py-2 rounded-pill shadow-sm fw-bold">
+                                                <i class="bi bi-x-circle-fill me-1"></i> Inactivo
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="pe-4 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                            
+                                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('¿Seguro que deseas eliminar la matrícula de @item.Estudiante?');" class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                                    <i class="bi bi-trash3-fill"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
